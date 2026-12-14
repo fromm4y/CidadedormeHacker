@@ -5,40 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cidade Dorme Hacker</title>
 <meta name="claude:search" content="Sorteador de papéis secretos para o jogo Cidade Dorme Hacker, uma versão de detetive/lobisomem sobre ataques cibernéticos. O professor gera um código de partida e narra ataques reais; cada aluno digita o código e o número da chamada para ver seu papel em segredo. Visual noir de cidade à noite.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Special+Elite&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-/* VOICE: noir, suspense de sala de aula, divertido
-   IDEA: um arquivo policial de uma cidade digital à noite
-   PICTURE: skyline com janelas acesas; cartas de papel secreto
-   COLOUR+TYPE: tinta azul-noite, papel envelhecido, vermelho-alarme; Oswald + Special Elite
-   LAYOUT: escolha de modo -> painel do narrador ou carta do aluno */
-:root{color-scheme:dark;--bg:#0f1420;--bg2:#161d2e;--paper:#efe6cf;--ink:#e9e4d6;--mut:#9aa3b5;--red:#e63946;--gold:#f2c14e;--teal:#4fb3a9}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Oswald,Impact,sans-serif;letter-spacing:.5px;line-height:1.05;margin:0 0 .4em}
-.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
-button,input,select{font:inherit;font-size:16px}
-.btn{min-height:46px;padding:10px 20px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
-.btn.main{background:var(--red);border-color:var(--red);color:#fff}
-.btn.gold{background:var(--gold);border-color:var(--gold);color:#1b1b1b}
-.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.hide{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<style>
-.hero{position:relative;background:linear-gradient(#0b0f19,#1a2340);overflow:hidden}
-.hero .wrap{position:relative;z-index:2;padding-bottom:150px}
-.hero h1{font-size:clamp(38px,7vw,64px);color:var(--paper)}
-.hero h1 span{color:var(--red)}
-.hero p{max-width:560px;color:var(--mut);font-size:17px}
-.sky{position:absolute;inset:auto 0 0 0;height:170px;z-index:1}
-.moon{position:absolute;top:28px;right:8%;width:70px;height:70px;border-radius:50%;background:var(--paper);box-shadow:0 0 60px #efe6cf55}
-.modes{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-</style>
 <header class="hero">
   <div class="moon"></div>
   <div class="wrap">
@@ -52,29 +23,6 @@ button,input,select{font:inherit;font-size:16px}
   <svg class="sky" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true" id="sky"></svg>
 </header>
 
-<style>
-.panel{background:var(--bg2)}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
-@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
-.card{background:#1d2539;border:1px solid #2c3652;border-radius:14px;padding:20px}
-label{display:block;font-weight:600;margin:12px 0 4px}
-input,select{width:100%;min-height:46px;padding:8px 12px;border-radius:8px;border:2px solid #3a4567;background:#0f1420;color:var(--ink)}
-.code{font-family:'Special Elite',monospace;font-size:clamp(40px,8vw,72px);color:var(--gold);letter-spacing:4px;margin:6px 0}
-.small{color:var(--mut);font-size:14px}
-.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
-.rc{border-radius:10px;padding:8px;text-align:center;border:2px solid #3a4567;background:#141a2a;cursor:pointer;min-height:62px}
-.rc b{display:block;font-family:Oswald,sans-serif;font-size:20px}
-.rc.out{opacity:.35;text-decoration:line-through}
-.r-hacker{border-color:var(--red)} .r-antivirus{border-color:var(--teal)} .r-detetive{border-color:var(--gold)}
-.blur .rc span{filter:blur(6px)}
-.attack{font-family:'Special Elite',monospace;background:var(--paper);color:#222;border-radius:6px;padding:20px;font-size:19px;line-height:1.45;min-height:120px;box-shadow:6px 6px 0 #00000055;transform:rotate(-.6deg)}
-.attack .type{display:inline-block;background:var(--red);color:#fff;font-family:Oswald,sans-serif;padding:2px 10px;border-radius:4px;margin-bottom:8px}
-.tip{margin-top:10px;color:#1f5f58;font-size:16px}
-.steps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.steps .btn{flex:1 1 140px}
-.steps .btn.on{background:var(--ink);color:var(--bg)}
-.say{background:#0f1420;border-left:4px solid var(--gold);padding:12px 14px;border-radius:6px;font-size:17px}
-</style>
 <section class="panel hide" id="prof">
   <div class="wrap">
     <h2>Painel do narrador</h2>
@@ -118,18 +66,6 @@ input,select{width:100%;min-height:46px;padding:8px 12px;border-radius:8px;borde
   </div>
 </section>
 
-<style>
-.flip{max-width:420px;margin:20px auto 0;perspective:1000px}
-.secret{position:relative;height:420px;border-radius:18px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
-.face{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;transition:opacity .25s}
-.back{background:repeating-linear-gradient(45deg,#1d2539 0 14px,#232c44 14px 28px);border:3px solid var(--gold)}
-.back b{font-family:Oswald,sans-serif;font-size:26px;color:var(--gold)}
-.front{background:var(--paper);color:#1d1d1d;opacity:0}
-.secret.show .front{opacity:1}.secret.show .back{opacity:0}
-.front .who{font-family:Oswald,sans-serif;font-size:44px}
-.front .mis{font-family:'Special Elite',monospace;font-size:17px;margin-top:12px}
-.front svg{width:96px;height:96px}
-</style>
 <section class="panel hide" id="aluno">
   <div class="wrap">
     <h2>Seu papel secreto</h2>
@@ -149,64 +85,7 @@ input,select{width:100%;min-height:46px;padding:8px 12px;border-radius:8px;borde
   </div>
 </section>
 
-<script>
-{
-const $=s=>document.querySelector(s);
-const ROLE={
- hacker:{n:'HACKER',c:'#e63946',m:'À noite, abra os olhos e aponte uma vítima. De dia, finja ser um usuário comum. Não seja descoberto!'},
- antivirus:{n:'ANTIVÍRUS',c:'#4fb3a9',m:'À noite, abra os olhos e aponte quem você quer proteger. Se o hacker atacar essa pessoa, o ataque falha.'},
- detetive:{n:'DETETIVE',c:'#c99a1b',m:'À noite, aponte um suspeito. O narrador balança a cabeça: sim, é o hacker, ou não. Use a pista com cuidado!'},
- usuario:{n:'USUÁRIO',c:'#3a4567',m:'Durma à noite. De dia, discuta com a turma, observe e vote em quem parece ser o hacker.'}
-};
-const ICON={
- hacker:'<path d="M20 70 Q48 10 76 70 Z" fill="#222"/><rect x="34" y="44" width="28" height="10" rx="3" fill="#e63946"/>',
- antivirus:'<path d="M48 10 L82 22 V48 Q82 74 48 86 Q14 74 14 48 V22 Z" fill="#4fb3a9"/><path d="M33 48 L44 59 L64 36" stroke="#fff" stroke-width="7" fill="none"/>',
- detetive:'<circle cx="42" cy="42" r="22" fill="none" stroke="#c99a1b" stroke-width="8"/><path d="M58 58 L80 80" stroke="#c99a1b" stroke-width="10" stroke-linecap="round"/>',
- usuario:'<circle cx="48" cy="32" r="16" fill="#3a4567"/><path d="M18 84 Q48 44 78 84 Z" fill="#3a4567"/>'
-};
-const ATKS=[
- {t:'RANSOMWARE',x:'Um ransomware sequestrou os arquivos de {v} e pediu um resgate para devolvê-los. Foi assim com o WannaCry, em 2017.',d:'Mantenha o sistema atualizado e faça backup dos arquivos.'},
- {t:'WORM',x:'Um worm se copiou sozinho pela rede e travou o computador de {v}, igual ao Worm Morris de 1988, que deixou milhares de máquinas lentas.',d:'Atualizações e firewall bloqueiam a porta que o worm usa.'},
- {t:'VÍRUS',x:'{v} colocou um pendrive achado no chão… e um vírus pulou para o computador. O vírus Brain, de 1986, viajava assim, em disquetes.',d:'Nunca use pendrives desconhecidos e tenha um antivírus ligado.'},
- {t:'PHISHING',x:'{v} recebeu uma mensagem de "PRÊMIO GRÁTIS", clicou no link e digitou a própria senha num site falso.',d:'Desconfie de urgência e prêmio; confira o endereço do site.'},
- {t:'SPYWARE',x:'Um spyware passou a noite espionando o celular de {v}, lendo mensagens sem ninguém perceber.',d:'Só instale apps da loja oficial e revise as permissões.'},
- {t:'TROJAN',x:'{v} baixou um "jogo pirata"… era um cavalo de Troia, que abriu a porta do computador para o hacker.',d:'Baixe programas só de fontes oficiais.'},
- {t:'WORM POR E-MAIL',x:'{v} abriu um anexo chamado "CARTA DE AMOR". O ILOVEYOU, de 2000, fez exatamente isso: se reenviava para todos os contatos.',d:'Não abra anexos inesperados, mesmo de conhecidos.'}
-];
-const SAY=['"A cidade digital vai dormir… todos fechem os olhos." → Hacker, acorde e aponte sua vítima. → Antivírus, acorde e aponte quem quer proteger. → Detetive, acorde e aponte um suspeito.',
-'"A cidade acorda!" Leia o ataque sorteado com a vítima escolhida. Se o antivírus protegeu, o ataque falhou. Se não, a vítima está desconectada. Pergunte: que tipo de ataque foi esse?',
-'A turma discute por 1 minuto e vota em um suspeito. O mais votado revela o papel. Se for o hacker, a cidade vence! Se não, volte para a noite.'];
-function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
-function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function parse(code){const m=code.toUpperCase().replace(/[^A-Z0-9]/g,'').match(/^([A-Z]{3})(\d{1,2})([12])$/);return m?{k:m[1],n:+m[2],h:+m[3]}:null}
-function deal(p){const arr=[];for(let i=0;i<p.h;i++)arr.push('hacker');arr.push('antivirus','detetive');while(arr.length<p.n)arr.push('usuario');const r=rng(hash(p.k+p.n+p.h));for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
-
-/* skyline */
-{let s='';let x=0;const r=rng(7);while(x<1200){const w=50+r()*70,h=60+r()*100;s+=`<rect x="${x}" y="${170-h}" width="${w}" height="${h}" fill="#070a12"/>`;for(let wy=170-h+12;wy<160;wy+=18)for(let wx=x+8;wx<x+w-10;wx+=16)if(r()<.3)s+=`<rect x="${wx}" y="${wy}" width="7" height="9" fill="${r()<.15?'#e63946':'#f2c14e'}" opacity=".85"/>`;x+=w+4}$('#sky').innerHTML=s}
-
-$('#goProf').onclick=()=>{$('#prof').classList.remove('hide');$('#aluno').classList.add('hide');$('#prof').scrollIntoView({behavior:'smooth'})};
-$('#goAluno').onclick=()=>{$('#aluno').classList.remove('hide');$('#prof').classList.add('hide');$('#aluno').scrollIntoView({behavior:'smooth'})};
-
-let game=null,out=new Set();
-function renderRoles(){if(!game)return;$('#roles').innerHTML=game.r.map((ro,i)=>`<div class="rc r-${ro}${out.has(i)?' out':''}" data-i="${i}"><b>${i+1}</b><span>${ROLE[ro].n}</span></div>`).join('')}
-$('#gerar').onclick=()=>{let n=Math.max(5,Math.min(40,+$('#nJog').value||20));const h=+$('#nHack').value;const L='ABCDEFGHJKLMNPQRSTUVWXYZ';const k=Array.from({length:3},()=>L[Math.floor(Math.random()*L.length)]).join('');
- const code=`${k}-${n}-${h}`;game={code,r:deal({k,n,h})};out=new Set();$('#codeTxt').textContent=code;$('#nTxt').textContent=n;$('#codeBox').classList.remove('hide');renderRoles()};
-$('#roles').onclick=e=>{const c=e.target.closest('.rc');if(!c)return;const i=+c.dataset.i;out.has(i)?out.delete(i):out.add(i);renderRoles()};
-$('#toggleR').onclick=()=>{const b=$('#roles').classList.toggle('blur');$('#toggleR').textContent=b?'Mostrar papéis':'Esconder papéis'};
-document.querySelectorAll('.steps .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.steps .btn').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#say').textContent=SAY[+b.dataset.s]});
-let last=-1;
-$('#sortAtk').onclick=()=>{let i;do{i=Math.floor(Math.random()*ATKS.length)}while(i===last&&ATKS.length>1);last=i;const a=ATKS[i];const box=$('#atk');box.innerHTML='';const t=document.createElement('span');t.className='type';t.textContent=a.t;const p=document.createElement('div');p.textContent=a.x.replace('{v}','a vítima');const d=document.createElement('div');d.className='tip';d.textContent='Como evitar: '+a.d;box.append(t,p,d)};
-
-$('#ver').onclick=()=>{const p=parse($('#aCode').value),num=+$('#aNum').value;$('#err').textContent='';
- if(!p){$('#err').textContent='Código inválido. Confira com o professor (ex.: KXP-20-1).';return}
- if(!num||num<1||num>p.n){$('#err').textContent=`Digite um número de 1 a ${p.n}.`;return}
- const ro=deal(p)[num-1],R=ROLE[ro];
- $('#front').innerHTML=`<svg viewBox="0 0 96 96">${ICON[ro]}</svg><div class="who" style="color:${R.c}">${R.n}</div><div class="mis">${R.m}</div>`;
- $('#cardWrap').classList.remove('hide');$('#form').classList.add('hide');$('#ver').classList.add('hide')};
-const sec=$('#secret');const on=e=>{e.preventDefault();sec.classList.add('show')},off=()=>sec.classList.remove('show');
-sec.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(ev=>sec.addEventListener(ev,off));
-sec.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')on(e)});sec.addEventListener('keyup',off);sec.tabIndex=0;
-}
-</script>
+<script src="js/game.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
