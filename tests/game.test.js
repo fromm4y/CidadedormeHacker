@@ -67,3 +67,15 @@ test('ataques não se repetem até acabar a lista',()=>{
   const used=[];for(let i=0;i<10;i++)used.push(G.pickAttack(10,used));
   assert.equal(new Set(used).size,10);
 });
+
+test('conteúdo: 15+ ataques completos cobrindo todos os tipos',()=>{
+  const {ATTACKS,ROLE}=require('../js/data.js');
+  assert.ok(ATTACKS.length>=15,'ataques: '+ATTACKS.length);
+  for(const a of ATTACKS){
+    for(const f of ['tipo','nome','noite','caso','evitar'])assert.ok(a[f]&&a[f].length>=3,a.nome+' sem '+f);
+    assert.ok(a.noite.includes('{v}'),a.nome+' sem {v}');
+  }
+  const tipos=ATTACKS.map(a=>a.tipo).join(' ');
+  for(const t of ['VÍRUS','WORM','TROJAN','SPYWARE','RANSOMWARE','PHISHING','ENGENHARIA SOCIAL'])assert.ok(tipos.includes(t),'falta '+t);
+  assert.deepEqual(Object.keys(ROLE).sort(),[...G.ROLES].sort());
+});
