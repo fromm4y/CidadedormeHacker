@@ -1,0 +1,6 @@
+/* Fontes hospedadas no próprio site: nenhum dado dos alunos vai para terceiros
+   e o site funciona mesmo com a rede da escola bloqueando o Google Fonts.
+   Oswald e Inter: SIL Open Font License 1.1. Special Elite: Apache License 2.0. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/inter-latin.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500 700;font-display:swap;src:url(../fonts/oswald-latin.woff2) format('woff2')}
+@font-face{font-family:'Special Elite';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/special-elite-latin.woff2) format('woff2')}
