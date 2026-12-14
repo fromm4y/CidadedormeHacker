@@ -350,6 +350,15 @@ $('#tPlay').onclick=()=>T.run?stopTimer():startTimer();
 $('#tAdd').onclick=()=>{if(T.run)T.end+=30000;else T.left+=30000;T.total+=30;drawTimer()};
 $('#tReset').onclick=()=>{setTimer(T.total);startTimer()};
 
+/* ---------- Modo projetor e tela cheia ---------- */
+function setProj(on){document.body.classList.toggle('proj',on);const b=$('#projBtn');b.setAttribute('aria-pressed',on);b.querySelector('.lbl').textContent=on?'Modo projetor ligado':'Modo projetor';store.set('cdh-projetor',on)}
+setProj(store.get('cdh-projetor',false));
+$('#projBtn').onclick=()=>setProj(!document.body.classList.contains('proj'));
+{const fs=$('#fsBtn'),de=document.documentElement;
+ if(!de.requestFullscreen)fs.classList.add('hide');
+ fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():de.requestFullscreen().catch(()=>toast('Este navegador não deixou entrar em tela cheia. Tente a tecla F11.'));
+ document.addEventListener('fullscreenchange',()=>{fs.querySelector('.lbl').textContent=document.fullscreenElement?'Sair da tela cheia':'Tela cheia'});}
+
 /* ---------- Sons (ligados num commit próprio) ---------- */
 function sfx(){}
 function sfxFor(){}
