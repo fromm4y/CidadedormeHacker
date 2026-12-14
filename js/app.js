@@ -359,9 +359,17 @@ $('#projBtn').onclick=()=>setProj(!document.body.classList.contains('proj'));
  fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():de.requestFullscreen().catch(()=>toast('Este navegador não deixou entrar em tela cheia. Tente a tecla F11.'));
  document.addEventListener('fullscreenchange',()=>{fs.querySelector('.lbl').textContent=document.fullscreenElement?'Sair da tela cheia':'Tela cheia'});}
 
-/* ---------- Sons (ligados num commit próprio) ---------- */
-function sfx(){}
-function sfxFor(){}
+/* ---------- Sons: desligados por padrão ---------- */
+const SOM=window.CDH_SOM;
+function sfx(n){SOM.play(n)}
+function sfxFor(ph){
+  if(ph==='night')sfx('night');
+  else if(ph==='day'){const L=S.log[S.log.length-1];sfx(L&&L.saved?'shield':'attack')}
+  else if(ph==='end')sfx(S.winner==='hacker'?'lose':S.winner?'win':'');
+}
+function setSom(on){SOM.set(on);const b=$('#somBtn');b.setAttribute('aria-pressed',on);b.firstElementChild.textContent=on?'🔊':'🔇';b.querySelector('.lbl').textContent=on?'Som ligado':'Som desligado';store.set('cdh-som',on)}
+setSom(store.get('cdh-som',false)===true);
+$('#somBtn').onclick=()=>{setSom(!SOM.on);if(SOM.on)sfx('shield')};
 
 /* =====================================================================
    ALUNO
