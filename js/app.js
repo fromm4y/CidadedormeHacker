@@ -89,7 +89,7 @@ function enterPhase(ph,restoring){
   const t={night:S.times.night,day:S.times.day,vote:S.times.vote}[ph];
   if(t){if(!restoring||!T.total){setTimer(t);startTimer()}}else{stopTimer();setTimer(0)}
   if(!restoring)sfxFor(ph);
-  if(ph==='end'){show('v-end');renderEnd();return}
+  if(ph==='end'){$('#toast').classList.remove('on');show('v-end');renderEnd();return}
   render();
 }
 
@@ -304,7 +304,7 @@ function renderEnd(){
   box.className='win '+(w||'neutral');
   $('#endT').textContent=w==='cidade'?'🏙️ A cidade venceu!':w==='hacker'?(c.hacker>1?'💻 Os hackers venceram!':'💻 O hacker venceu!'):'Partida encerrada';
   $('#endSub').textContent=w==='cidade'?`Todos os hackers foram desconectados em ${S.round} ${pl(S.round,'rodada','rodadas')}.`
-    :w==='hacker'?'Os hackers ficaram em igualdade com o resto da cidade. Não sobrou quem impedisse.':'A partida foi encerrada antes de alguém vencer.';
+    :w==='hacker'?(c.hacker>1?'Os hackers ficaram em igualdade com o resto da cidade. Não sobrou quem impedisse.':'O hacker ficou em igualdade com o resto da cidade. Não sobrou quem impedisse.'):'A partida foi encerrada antes de alguém vencer.';
   renderRecap();
 }
 function renderRecap(){
