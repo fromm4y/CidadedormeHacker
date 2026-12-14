@@ -180,7 +180,7 @@ function render(){
 /* Ficha do ataque */
 function attackHTML(L,full=true){
   const A=ATTACKS[L.a];
-  const txt=esc(A.noite).replaceAll('{v}',num(L.victim));
+  const txt=esc(A.noite).replaceAll('{v}',`<b class="vn">${num(L.victim)}</b>`);
   return `<span class="type">${esc(A.tipo)}</span><h4>${esc(A.nome)}${A.ano?' ('+A.ano+')':''}</h4>
     <p>${L.saved?'O hacker tentou: '+txt+' <b>Mas o antivírus bloqueou!</b>':txt}</p>
     ${full?`<p class="case"><b>Caso real:</b> ${esc(A.caso)}</p>`:''}
@@ -307,7 +307,30 @@ function renderEnd(){
     :w==='hacker'?'Os hackers ficaram em igualdade com o resto da cidade. Não sobrou quem impedisse.':'A partida foi encerrada antes de alguém vencer.';
   renderRecap();
 }
-function renderRecap(){}
+function renderRecap(){
+  const c=comp();
+  const atk=S.log.map(L=>`<li class="rc-item"><p class="rc-meta">Noite ${L.round} · ${L.saved?'🛡️ bloqueado pelo antivírus':'💀 '+num(L.victim)+' desconectado'}</p><div class="attack">${attackHTML(L)}</div></li>`).join('');
+  const tipos=[...new Set(S.log.map(L=>ATTACKS[L.a].tipo))];
+  const votos=S.votesLog.map(V=>`<li>Rodada ${V.round}: ${V.out!=null?`${num(V.out)} votado para fora (era ${ROLE[V.role].n.toLowerCase()})`:V.tie?'empate, ninguém saiu':'ninguém recebeu votos'}</li>`).join('');
+  const papeis=S.roles.map((r,i)=>`<li class="r-${r}"><b>${i+1}</b> ${ROLE[r].n}</li>`).join('');
+  $('#recap').innerHTML=`
+    <h3>Ataques desta partida</h3>
+    ${atk?`<ol class="rc-list">${atk}</ol>`:'<p class="small">Nenhuma noite foi jogada, então não houve ataques.</p>'}
+    ${tipos.length?`<div class="card rc-box"><h3>Para fechar a aula</h3>
+      <p>Tipos de ataque que apareceram: <b>${tipos.map(esc).join(', ')}</b>.</p>
+      <ol class="rc-q">
+        <li>Qual desses ataques dependeu mais de <b>enganar uma pessoa</b> do que de uma falha técnica?</li>
+        <li>Qual dica de proteção você consegue aplicar <b>ainda hoje</b> no seu celular ou computador?</li>
+        <li>O hacker do jogo fingia ser um usuário comum. Onde isso acontece na vida real?</li>
+      </ol></div>`:''}
+    ${votos?`<h3>Votações</h3><ul class="rc-votes">${votos}</ul>`:''}
+    <h3>Papéis da partida <span class="small">(${c.hacker} ${pl(c.hacker,'hacker','hackers')} · ${c.antivirus} antivírus · ${c.detetive} ${pl(c.detetive,'detetive','detetives')})</span></h3>
+    <ul class="rc-roles">${papeis}</ul>`;
+}
+$('#printRecap').onclick=()=>{
+  $('#printArea').innerHTML=`<h1>Cidade Dorme Hacker · recap da partida ${esc(S.code)}</h1><h2>${esc($('#endT').textContent)}</h2>${$('#recap').innerHTML}`;
+  doPrint('recap');
+};
 
 /* ---------- Cronômetro ---------- */
 const T={left:0,total:0,run:false,end:0,id:null};
