@@ -4,88 +4,193 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cidade Dorme Hacker</title>
-<meta name="claude:search" content="Sorteador de papéis secretos para o jogo Cidade Dorme Hacker, uma versão de detetive/lobisomem sobre ataques cibernéticos. O professor gera um código de partida e narra ataques reais; cada aluno digita o código e o número da chamada para ver seu papel em segredo. Visual noir de cidade à noite.">
+<meta name="description" content="Jogo de sala de aula sobre ataques cibernéticos: o professor narra, cada aluno vê seu papel secreto no próprio computador. Sem cadastro e sem coleta de dados.">
+<meta name="theme-color" content="#0d1220">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
 
-<header class="hero">
-  <div class="moon"></div>
-  <div class="wrap">
-    <h1>Cidade Dorme <span>Hacker</span></h1>
-    <p>A cidade digital vai dormir… e alguém está atacando os computadores. Descubra o hacker antes que a cidade inteira seja desconectada.</p>
-    <div class="modes">
-      <button class="btn main" id="goProf">Sou professor(a)</button>
-      <button class="btn" id="goAluno">Sou aluno(a)</button>
-    </div>
+<header class="topbar">
+  <button class="brand" id="home" type="button" aria-label="Cidade Dorme Hacker: voltar ao início">Cidade Dorme <span>Hacker</span></button>
+  <div class="tools">
+    <button class="tool hide" id="somBtn" type="button" aria-pressed="false"><span aria-hidden="true">🔇</span> <span class="lbl">Som desligado</span></button>
+    <button class="tool prof-only hide" id="projBtn" type="button" aria-pressed="false"><span aria-hidden="true">📽️</span> <span class="lbl">Modo projetor</span></button>
+    <button class="tool prof-only hide" id="fsBtn" type="button"><span aria-hidden="true">⛶</span> <span class="lbl">Tela cheia</span></button>
   </div>
-  <svg class="sky" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true" id="sky"></svg>
 </header>
 
-<section class="panel hide" id="prof">
+<main id="main" tabindex="-1">
+
+<!-- ================= INÍCIO ================= -->
+<section class="hero" id="v-home">
+  <div class="moon" aria-hidden="true"></div>
   <div class="wrap">
-    <h2>Painel do narrador</h2>
-    <div class="grid2">
-      <div class="card">
-        <h3>1. Criar partida</h3>
-        <label for="nJog">Quantos alunos vão jogar?</label>
-        <input id="nJog" type="number" min="5" max="40" value="20">
-        <label for="nHack">Quantos hackers?</label>
-        <select id="nHack"><option value="1">1 hacker</option><option value="2">2 hackers</option></select>
-        <p class="small">Sempre há 1 antivírus e 1 detetive. O resto são usuários.</p>
-        <button class="btn main" id="gerar">Gerar código</button>
-        <div id="codeBox" class="hide">
-          <p class="small" style="margin-top:16px">Código da partida (projete na TV):</p>
-          <div class="code" id="codeTxt"></div>
-          <p class="small">Cada aluno abre esta página, escolhe "Sou aluno(a)" e digita o código + o <b>número da chamada</b> (de 1 a <span id="nTxt"></span>).</p>
+    <h1>Cidade Dorme <span>Hacker</span></h1>
+    <p class="lead">A cidade digital vai dormir… e alguém está atacando os computadores. Descubra o hacker antes que a cidade inteira seja desconectada.</p>
+    <div class="modes">
+      <button class="btn main big" id="goProf" type="button">Sou professor(a)</button>
+      <button class="btn big" id="goAluno" type="button">Sou aluno(a)</button>
+    </div>
+    <ol class="how">
+      <li><b>Professor(a)</b> cria a partida e projeta o painel na TV.</li>
+      <li><b>Cada aluno</b> digita o código e o número da chamada e vê o papel em segredo.</li>
+      <li><b>Noite, dia e votação</b> até a cidade pegar o hacker, ou o hacker dominar a cidade.</li>
+    </ol>
+    <p class="small priv">🔒 Sem cadastro, sem login e sem coleta de dados. Nada do que é digitado sai deste navegador.</p>
+  </div>
+  <svg class="sky" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true" id="sky"></svg>
+</section>
+
+<!-- ================= PROFESSOR: CRIAR PARTIDA ================= -->
+<section class="view hide" id="v-setup" aria-labelledby="setupT">
+  <div class="wrap narrow">
+    <h2 id="setupT">Criar partida</h2>
+    <form class="card" id="setupForm" novalidate>
+      <label for="nJog">Quantos alunos vão jogar?</label>
+      <input id="nJog" type="number" inputmode="numeric" min="5" max="40" value="25" required aria-describedby="nJogHelp">
+      <p class="small" id="nJogHelp">De 5 a 40. Cada aluno usa o número da chamada (1 até esse total).</p>
+
+      <label for="nHack">Quantos hackers?</label>
+      <select id="nHack"><option value="1">1 hacker</option><option value="2">2 hackers</option></select>
+
+      <div class="compo" id="compo" aria-live="polite"></div>
+
+      <fieldset class="pinbox">
+        <legend>Proteção contra espiar o papel do colega</legend>
+        <label class="check"><input type="checkbox" id="usePin"> <span><b>Modo PIN (reforçado)</b>: cada aluno recebe uma tirinha impressa com um PIN de 4 dígitos. Sem o PIN, ninguém vê o papel de outro número. Precisa de impressora.</span></label>
+        <p class="small">Sem o modo PIN, cada computador só consegue revelar <b>1 número</b> por partida. Isso barra a curiosidade, mas dá para burlar com uma aba anônima.</p>
+      </fieldset>
+
+      <details class="times">
+        <summary>Tempos das fases</summary>
+        <div class="trio">
+          <div><label for="tNight">Noite (s)</label><input id="tNight" type="number" inputmode="numeric" min="10" max="600" value="60"></div>
+          <div><label for="tDay">Dia (s)</label><input id="tDay" type="number" inputmode="numeric" min="10" max="900" value="120"></div>
+          <div><label for="tVote">Votação (s)</label><input id="tVote" type="number" inputmode="numeric" min="10" max="600" value="60"></div>
+        </div>
+      </details>
+
+      <button class="btn main big" id="gerar" type="submit">Gerar código da partida</button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= PROFESSOR: PAINEL DO NARRADOR ================= -->
+<section class="view hide" id="v-game" aria-label="Painel do narrador">
+  <div class="status">
+    <div class="st"><span class="k">Código</span><b class="code" id="sCode"></b></div>
+    <div class="st"><span class="k">Rodada</span><b id="sRound">1</b></div>
+    <div class="st"><span class="k">Conectados</span><b id="sAlive"></b></div>
+    <div class="st timer" role="group" aria-label="Cronômetro">
+      <span class="k" id="tLabel">Tempo</span>
+      <b id="tTxt" role="timer" aria-live="off">0:00</b>
+      <button class="mini" id="tPlay" type="button" aria-label="Pausar cronômetro">❚❚</button>
+      <button class="mini" id="tAdd" type="button" aria-label="Mais 30 segundos">+30</button>
+      <button class="mini" id="tReset" type="button" aria-label="Reiniciar cronômetro">↺</button>
+    </div>
+    <div class="st menu">
+      <button class="btn sm" id="recapBtn" type="button">Encerrar e ver recap</button>
+      <button class="btn sm ghost" id="novaBtn" type="button">Nova partida</button>
+    </div>
+  </div>
+
+  <div class="board">
+    <div class="col-main">
+      <ol class="phases" id="phases" aria-label="Fases">
+        <li data-p="lobby">Papéis</li><li data-p="night">Noite</li><li data-p="day">Dia</li><li data-p="vote">Votação</li>
+      </ol>
+      <div class="say" id="say" aria-live="polite"></div>
+      <div class="act" id="act"></div>
+      <article class="attack hide" id="atk" aria-live="polite"></article>
+    </div>
+    <aside class="col-side" aria-labelledby="gridT">
+      <div class="side-head">
+        <h3 id="gridT">Jogadores</h3>
+        <div class="side-tools">
+          <button class="btn sm ghost" id="showRoles" type="button" aria-pressed="false">Ver papéis</button>
+          <button class="btn sm ghost" id="fixBtn" type="button" aria-pressed="false">Corrigir</button>
         </div>
       </div>
-      <div class="card">
-        <h3>2. Rodada</h3>
-        <div class="steps">
-          <button class="btn" data-s="0">Noite</button>
-          <button class="btn" data-s="1">Dia</button>
-          <button class="btn" data-s="2">Votação</button>
-        </div>
-        <div class="say" id="say">Escolha a fase para ver o que falar.</div>
-        <button class="btn gold" id="sortAtk" style="margin-top:14px;width:100%">Sortear ataque da noite</button>
+      <p class="small" id="gridHint"></p>
+      <div class="grid" id="grid"></div>
+      <div class="side-foot">
+        <button class="btn sm ghost hide" id="slipsBtn" type="button">Imprimir tirinhas com PIN</button>
+        <button class="btn sm ghost" id="unlockBtn" type="button" aria-describedby="unlockHelp">Segure: código de liberação</button>
+        <p class="small" id="unlockHelp">Para quando dois alunos dividem o mesmo computador. Segure o botão para ver e digite no computador do aluno.</p>
       </div>
-    </div>
-    <div class="card" style="margin-top:24px">
-      <div class="attack" id="atk"><span class="type">ATAQUE</span><br>Sorteie um ataque para narrar o que aconteceu durante a noite.</div>
-    </div>
-    <div class="card" style="margin-top:24px">
-      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
-        <h3 style="margin:0">Papéis (só o narrador vê)</h3>
-        <button class="btn" id="toggleR">Mostrar papéis</button>
-      </div>
-      <p class="small">Toque num número para marcar como <b>desconectado</b>.</p>
-      <div class="roles blur" id="roles"><p class="small">Gere um código primeiro.</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= FIM / RECAP ================= -->
+<section class="view hide" id="v-end" aria-labelledby="endT">
+  <div class="wrap">
+    <div class="win" id="winBox"><h2 id="endT"></h2><p id="endSub"></p></div>
+    <div id="recap"></div>
+    <div class="row no-print">
+      <button class="btn main" id="printRecap" type="button">Imprimir recap</button>
+      <button class="btn" id="backGame" type="button">Voltar ao painel</button>
+      <button class="btn ghost" id="novaBtn2" type="button">Nova partida</button>
     </div>
   </div>
 </section>
 
-<section class="panel hide" id="aluno">
-  <div class="wrap">
-    <h2>Seu papel secreto</h2>
-    <div class="grid2" id="form">
-      <div><label for="aCode">Código da partida</label><input id="aCode" placeholder="ex.: KXP-20-1" autocomplete="off"></div>
-      <div><label for="aNum">Seu número da chamada</label><input id="aNum" type="number" min="1" max="40"></div>
-    </div>
-    <button class="btn main" id="ver" style="margin-top:16px">Ver meu papel</button>
-    <p class="small" id="err"></p>
-    <div class="flip hide" id="cardWrap">
-      <div class="secret" id="secret">
-        <div class="face back"><b>TOQUE E SEGURE</b><p class="small">Não deixe ninguém ver a sua tela!</p></div>
-        <div class="face front" id="front"></div>
+<!-- ================= ALUNO ================= -->
+<section class="view hide" id="v-aluno" aria-labelledby="alunoT">
+  <div class="wrap narrow">
+    <h2 id="alunoT">Seu papel secreto</h2>
+    <form class="card" id="alunoForm" novalidate>
+      <label for="aCode">Código da partida</label>
+      <input id="aCode" placeholder="ex.: KXP-25-2" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="aErr">
+      <label for="aNum">Seu número da chamada</label>
+      <input id="aNum" type="number" inputmode="numeric" min="1" max="40" autocomplete="off" aria-describedby="aErr">
+      <div id="pinWrap" class="hide">
+        <label for="aPin">PIN da sua tirinha</label>
+        <input id="aPin" inputmode="numeric" maxlength="4" autocomplete="off" pattern="[0-9]{4}" aria-describedby="aErr">
       </div>
-      <p class="small" style="text-align:center">Solte para esconder.</p>
+      <p class="err" id="aErr" role="alert"></p>
+      <div id="lockWrap" class="hide">
+        <label for="aUnlock">Código de liberação (o professor digita)</label>
+        <input id="aUnlock" inputmode="numeric" maxlength="4" autocomplete="off" type="password">
+      </div>
+      <button class="btn main big" id="ver" type="submit">Ver meu papel</button>
+    </form>
+
+    <div class="reveal hide" id="cardWrap">
+      <p class="who-am-i" id="whoAmI"></p>
+      <button class="secret" id="secret" type="button" aria-describedby="secretHelp">
+        <span class="face back" aria-hidden="true">
+          <svg viewBox="0 0 96 96" class="fp"><path d="M48 14a30 30 0 0 0-30 30v10M78 44v6a30 30 0 0 0-30-30M30 46a18 18 0 0 1 36 0v8c0 10-4 20-10 26M40 82c4-8 6-16 6-26v-8M48 46v10c0 12-4 22-10 30M62 70c-1 5-3 10-5 14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+          <b>SEGURE PARA VER</b>
+          <span class="small">Não deixe ninguém ver a sua tela!</span>
+        </span>
+        <span class="face front" id="front" aria-hidden="true"></span>
+      </button>
+      <p class="small center" id="secretHelp">Toque e segure (ou segure a barra de espaço). Solte para esconder.</p>
+      <div class="row center">
+        <button class="btn sm ghost" id="peek5" type="button">Mostrar por 5 segundos</button>
+        <button class="btn sm" id="sair" type="button">Esconder e sair</button>
+      </div>
+      <details class="rules">
+        <summary>Como funciona uma rodada?</summary>
+        <ol>
+          <li><b>Noite:</b> todos fecham os olhos. O narrador chama hackers, antivírus e detetives, um de cada vez.</li>
+          <li><b>Dia:</b> o narrador conta o ataque da noite. A turma discute quem é suspeito.</li>
+          <li><b>Votação:</b> cada pessoa conectada vota. O mais votado é desconectado e o papel é revelado.</li>
+        </ol>
+      </details>
     </div>
   </div>
 </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printArea" class="print-only" aria-hidden="true"></div>
 
 <script src="js/game.js"></script>
+<script src="js/data.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
